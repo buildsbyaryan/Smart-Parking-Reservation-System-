@@ -83,4 +83,17 @@ public class ParkingSlot {
 
         System.out.println("-------------------------");
     }
+
+    public boolean reserveSlot() {
+
+        if (status != SlotStatus.AVAILABLE) {
+            return false;
+        }
+
+        status = SlotStatus.RESERVED;
+
+        System.out.println("Slot reserved successfully!");
+
+        return true;
+    }
 }

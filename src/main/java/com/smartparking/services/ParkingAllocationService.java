@@ -12,7 +12,9 @@ public class ParkingAllocationService {
     private ParkingLot parkingLot;
     private VehicleManager vehicleManager;
 
-    // DAY 7 NEW: Constructor
+    // NEW: BookingManager reference
+    private BookingManager bookingManager;
+
     public ParkingAllocationService(
             ParkingLot parkingLot,
             VehicleManager vehicleManager) {
@@ -21,10 +23,15 @@ public class ParkingAllocationService {
         this.vehicleManager = vehicleManager;
     }
 
-    // DAY 7 NEW: Automatic Slot Allocation
+    // NEW: Connect BookingManager
+    public void setBookingManager(BookingManager bookingManager) {
+        this.bookingManager = bookingManager;
+    }
+
+    // Automatic Slot Allocation
     public boolean allocateSlot(String vehicleNumber) {
 
-        // Step 1: Search vehicle in VehicleManager
+        // Step 1: Find registered vehicle
         Vehicle vehicle = vehicleManager.findVehicle(vehicleNumber);
 
         if (vehicle == null) {
@@ -32,7 +39,20 @@ public class ParkingAllocationService {
             return false;
         }
 
-        // Step 2: Check if vehicle is already parked
+        // Step 2: Check active booking
+        if (bookingManager != null
+                && bookingManager.hasActiveBooking(vehicleNumber)) {
+
+            System.out.println(
+                    "Vehicle already has an active booking!");
+
+            System.out.println(
+                    "Cannot park this vehicle through automatic allocation.");
+
+            return false;
+        }
+
+        // Step 3: Check if vehicle is already parked
         for (ParkingFloor floor : parkingLot.getFloors()) {
 
             for (ParkingSlot slot : floor.getSlots()) {
@@ -49,30 +69,34 @@ public class ParkingAllocationService {
             }
         }
 
-        // Step 3: Search available slot floor by floor
+        // Step 4: Find available slot
         for (ParkingFloor floor : parkingLot.getFloors()) {
 
             for (ParkingSlot slot : floor.getSlots()) {
 
                 if (slot.getStatus() == SlotStatus.AVAILABLE) {
 
-                    // Step 4: Park vehicle in the available slot
                     boolean parked = slot.parkVehicle(vehicle);
 
                     if (parked) {
 
-                        System.out.println("\n===== PARKING ALLOCATION =====");
+                        System.out.println(
+                                "\n===== PARKING ALLOCATION =====");
 
-                        System.out.println("Vehicle Number: "
-                                + vehicle.getVehicleNumber());
+                        System.out.println(
+                                "Vehicle Number: "
+                                        + vehicle.getVehicleNumber());
 
-                        System.out.println("Floor Number: "
-                                + floor.getFloorNumber());
+                        System.out.println(
+                                "Floor Number: "
+                                        + floor.getFloorNumber());
 
-                        System.out.println("Slot ID: "
-                                + slot.getSlotId());
+                        System.out.println(
+                                "Slot ID: "
+                                        + slot.getSlotId());
 
-                        System.out.println("Allocation Successful!");
+                        System.out.println(
+                                "Allocation Successful!");
 
                         return true;
                     }
@@ -80,7 +104,6 @@ public class ParkingAllocationService {
             }
         }
 
-        // Step 5: No slot available
         System.out.println("No available parking slot!");
         return false;
     }

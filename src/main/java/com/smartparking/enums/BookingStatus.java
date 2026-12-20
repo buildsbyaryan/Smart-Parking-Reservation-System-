@@ -1,4 +1,8 @@
 package com.smartparking.enums;
 
-public class BookingStatus {
+public enum BookingStatus {
+
+    CONFIRMED,
+    CANCELLED,
+    COMPLETED
 }

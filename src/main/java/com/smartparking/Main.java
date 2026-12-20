@@ -4,7 +4,7 @@ package com.smartparking;
 import com.smartparking.enums.*;
 import com.smartparking.model.*;
 import com.smartparking.services.*;
-
+import com.smartparking.services.ParkingAllocationService;
 
 import java.util.Scanner;
 
@@ -22,7 +22,15 @@ public class Main {
     private static UserManager userManager =
             new UserManager();
 
+
+
     public static void main(String[] args) {
+
+        ParkingAllocationService allocationService =
+                new ParkingAllocationService(
+                        parkingLot,
+                        vehicleManager
+                );
 
         int choice;
 
@@ -112,10 +120,14 @@ public class Main {
                     break;
 
                 case 18:
-                    parkVehicle();
+                    parkVehicleAutomatically(allocationService);
                     break;
 
                 case 19:
+                    parkVehicle();
+                    break;
+
+                case 20:
                     removeVehicle();
                     break;
 
@@ -161,8 +173,9 @@ public class Main {
         System.out.println("15. View All Vehicles");
         System.out.println("16. Search Vehicle");
         System.out.println("17. Delete Vehicle");
-        System.out.println("18. Park Vehicle");
-        System.out.println("19. Remove Vehicle");
+        System.out.println("18. Park Vehicle Automatically");
+        System.out.println("19. Park Vehicle");
+        System.out.println("20. Remove Vehicle");
 
         System.out.println("0. Exit");
         System.out.println("==================================");
@@ -480,5 +493,15 @@ public class Main {
         int userId = readInt();
 
         userManager.deleteUser(userId);
+    }
+
+    private static void parkVehicleAutomatically(
+            ParkingAllocationService allocationService) {
+
+        System.out.print("Enter Vehicle Number: ");
+
+        String vehicleNumber = scanner.nextLine().trim();
+
+        allocationService.allocateSlot(vehicleNumber);
     }
 }

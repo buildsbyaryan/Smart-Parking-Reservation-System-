@@ -108,10 +108,14 @@ public class Main {
                     break;
 
                 case 17:
-                    parkVehicle();
+                    deleteVehicle();
                     break;
 
                 case 18:
+                    parkVehicle();
+                    break;
+
+                case 19:
                     removeVehicle();
                     break;
 
@@ -135,9 +139,7 @@ public class Main {
         System.out.println(" SMART PARKING & RESERVATION SYSTEM");
         System.out.println("==================================");
 
-        // ========== USER MANAGEMENT ==========
-
-        System.out.println("\n--- USER MANAGEMENT ---");
+        System.out.println("\n========== USER MANAGEMENT ==========");
         System.out.println("1. Register User");
         System.out.println("2. View All Users");
         System.out.println("3. Search User By ID");
@@ -146,10 +148,7 @@ public class Main {
         System.out.println("6. Delete User");
         System.out.println("7. Total Registered Users");
 
-
-        // ========== PARKING MANAGEMENT ==========
-
-        System.out.println("\n--- PARKING MANAGEMENT ---");
+        System.out.println("\n========== PARKING MANAGEMENT ==========");
         System.out.println("8. View Parking Lot");
         System.out.println("9. Parking Summary");
         System.out.println("10. View Available Slots");
@@ -157,18 +156,15 @@ public class Main {
         System.out.println("12. View Floor Details");
         System.out.println("13. Change Slot Status");
 
-
-        // ========== VEHICLE MANAGEMENT ==========
-
-        System.out.println("\n--- VEHICLE MANAGEMENT ---");
+        System.out.println("\n========== VEHICLE MANAGEMENT ==========");
         System.out.println("14. Register Vehicle");
         System.out.println("15. View All Vehicles");
         System.out.println("16. Search Vehicle");
-        System.out.println("17. Park Vehicle");
-        System.out.println("18. Remove Vehicle");
+        System.out.println("17. Delete Vehicle");
+        System.out.println("18. Park Vehicle");
+        System.out.println("19. Remove Vehicle");
 
-
-        System.out.println("\n0. Exit");
+        System.out.println("0. Exit");
         System.out.println("==================================");
     }
 
@@ -224,7 +220,7 @@ public class Main {
         System.out.print("Enter Vehicle Number: ");
         String number = scanner.nextLine().trim();
 
-        Vehicle vehicle = vehicleManager.findVehicleByNumber(number);
+        Vehicle vehicle = vehicleManager.findVehicle(number);
 
         if (vehicle == null) {
             System.out.println("Vehicle not found.");
@@ -233,12 +229,20 @@ public class Main {
         }
     }
 
+    private static void deleteVehicle() {
+
+        System.out.print("Enter vehicle number to delete: ");
+        String vehicleNumber = scanner.nextLine();
+
+        vehicleManager.deleteVehicle(vehicleNumber);
+    }
+
     private static void parkVehicle() {
 
         System.out.print("Enter Vehicle Number: ");
         String number = scanner.nextLine().trim();
 
-        Vehicle vehicle = vehicleManager.findVehicleByNumber(number);
+        Vehicle vehicle = vehicleManager.findVehicle(number);
 
         if (vehicle == null) {
             System.out.println("Please register vehicle first.");
@@ -396,7 +400,6 @@ public class Main {
         floor.displayFloor();
     }
 
-    // ========== DAY 5 USER MANAGEMENT ==========
 
     private static void registerUser() {
 

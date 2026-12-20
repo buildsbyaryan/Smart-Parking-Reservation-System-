@@ -22,13 +22,16 @@ public class Main {
         do {
 
             System.out.println("\n===== SMART PARKING SYSTEM =====");
-            System.out.println("1. View Parking Slots");
+            System.out.println("1. View All Parking Slots");
             System.out.println("2. Register Vehicle");
             System.out.println("3. View All Vehicles");
             System.out.println("4. Search Vehicle");
             System.out.println("5. Park Vehicle");
             System.out.println("6. Remove Vehicle");
-            System.out.println("7. Exit");
+            System.out.println("7. Parking Summary");
+            System.out.println("8. View Available Slots");
+            System.out.println("9. Change Slot Status");
+            System.out.println("10. Exit");
 
             System.out.print("Enter your choice: ");
 
@@ -79,10 +82,9 @@ public class Main {
 
                         default:
                             System.out.println("Invalid vehicle type!");
-                            break;
                     }
 
-                    if (typeChoice < 1 || typeChoice > 3) {
+                    if (type == null) {
                         break;
                     }
 
@@ -147,7 +149,7 @@ public class Main {
                     if (slots[parkId - 1].parkVehicle(parkVehicle)) {
                         System.out.println("Vehicle parked successfully!");
                     } else {
-                        System.out.println("Slot already occupied!");
+                        System.out.println("Slot is not available!");
                     }
 
                     break;
@@ -163,18 +165,140 @@ public class Main {
                         break;
                     }
 
-                    if (!slots[removeId - 1].isOccupied()) {
-                        System.out.println("Slot is already empty!");
-                        break;
+                    if (slots[removeId - 1].removeVehicle()) {
+                        System.out.println("Vehicle removed successfully!");
+                    } else {
+                        System.out.println("Slot is not occupied!");
                     }
-
-                    slots[removeId - 1].removeVehicle();
-
-                    System.out.println("Vehicle removed successfully!");
 
                     break;
 
                 case 7:
+
+                    int available = 0;
+                    int occupied = 0;
+                    int reserved = 0;
+                    int maintenance = 0;
+
+                    for (ParkingSlot slot : slots) {
+
+                        switch (slot.getStatus()) {
+
+                            case AVAILABLE:
+                                available++;
+                                break;
+
+                            case OCCUPIED:
+                                occupied++;
+                                break;
+
+                            case RESERVED:
+                                reserved++;
+                                break;
+
+                            case MAINTENANCE:
+                                maintenance++;
+                                break;
+                        }
+                    }
+
+                    System.out.println("\n===== PARKING SUMMARY =====");
+                    System.out.println("Total Slots: " + slots.length);
+                    System.out.println("Available: " + available);
+                    System.out.println("Occupied: " + occupied);
+                    System.out.println("Reserved: " + reserved);
+                    System.out.println("Maintenance: " + maintenance);
+
+                    break;
+
+                case 8:
+
+                    System.out.println("\n===== AVAILABLE SLOTS =====");
+
+                    boolean found = false;
+
+                    for (ParkingSlot slot : slots) {
+
+                        if (slot.isAvailable()) {
+                            slot.displaySlot();
+                            found = true;
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("No available slots!");
+                    }
+
+                    break;
+
+                case 9:
+
+                    System.out.print("Enter Slot ID: ");
+                    int statusId = sc.nextInt();
+                    sc.nextLine();
+
+                    if (statusId < 1 || statusId > slots.length) {
+                        System.out.println("Invalid Slot ID!");
+                        break;
+                    }
+
+                    ParkingSlot selectedSlot = slots[statusId - 1];
+
+                    System.out.println("Current Status: " + selectedSlot.getStatus());
+
+                    System.out.println("1. Reserve Slot");
+                    System.out.println("2. Mark for Maintenance");
+                    System.out.println("3. Make Available");
+
+                    System.out.print("Choose Status: ");
+                    int statusChoice = sc.nextInt();
+                    sc.nextLine();
+
+                    switch (statusChoice) {
+
+                        case 1:
+
+                            if (selectedSlot.isAvailable()) {
+                                selectedSlot.setStatus(SlotStatus.RESERVED);
+                                System.out.println("Slot Reserved!");
+                            } else {
+                                System.out.println("Slot cannot be reserved!");
+                            }
+
+                            break;
+
+                        case 2:
+
+                            if (!selectedSlot.isOccupied()) {
+                                selectedSlot.setStatus(SlotStatus.MAINTENANCE);
+                                System.out.println("Slot marked for Maintenance!");
+                            } else {
+                                System.out.println("Remove vehicle before Maintenance!");
+                            }
+
+                            break;
+
+                        case 3:
+
+                            if (selectedSlot.getStatus() == SlotStatus.RESERVED
+                                    || selectedSlot.getStatus() == SlotStatus.MAINTENANCE) {
+
+                                selectedSlot.setStatus(SlotStatus.AVAILABLE);
+                                System.out.println("Slot is now Available!");
+
+                            } else {
+                                System.out.println("Slot cannot be changed to Available!");
+                            }
+
+                            break;
+
+                        default:
+                            System.out.println("Invalid Status Choice!");
+                    }
+
+                    break;
+
+                case 10:
 
                     System.out.println("Thank you for using Smart Parking System!");
 
@@ -185,7 +309,7 @@ public class Main {
                     System.out.println("Invalid choice!");
             }
 
-        } while (choice != 7);
+        } while (choice != 10);
 
         sc.close();
     }

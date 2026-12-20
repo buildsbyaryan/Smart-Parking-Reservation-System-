@@ -1,9 +1,9 @@
 
-package com.smartparking.service;
+package com.smartparking.enums;
 
 public enum SlotStatus {
     AVAILABLE,
     OCCUPIED,
     RESERVED,
-    MAINTENANCE
+    OUT_OF_SERVICE,
 }

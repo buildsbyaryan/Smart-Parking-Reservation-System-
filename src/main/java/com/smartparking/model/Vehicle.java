@@ -1,7 +1,7 @@
 
-package com.smartparking;
+package com.smartparking.model;
 
-import com.smartparking.service.VehicleType;
+import com.smartparking.enums.VehicleType;
 
 public class Vehicle {
 
@@ -9,8 +9,9 @@ public class Vehicle {
     private String ownerName;
     private VehicleType vehicleType;
 
-    public Vehicle(String vehicleNumber, String ownerName, VehicleType vehicleType) {
-        this.vehicleNumber = vehicleNumber.toUpperCase();
+    public Vehicle(String vehicleNumber, String ownerName,
+                   VehicleType vehicleType) {
+        this.vehicleNumber = vehicleNumber;
         this.ownerName = ownerName;
         this.vehicleType = vehicleType;
     }
@@ -25,6 +26,10 @@ public class Vehicle {
 
     public VehicleType getVehicleType() {
         return vehicleType;
+    }
+
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
     }
 
     public void displayVehicle() {

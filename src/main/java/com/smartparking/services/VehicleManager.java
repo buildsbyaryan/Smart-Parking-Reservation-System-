@@ -1,32 +1,50 @@
 
-package com.smartparking;
+package com.smartparking.services;
 
 import com.smartparking.model.Vehicle;
 
-import java.util.ArrayList;
-
 public class VehicleManager {
 
-    private ArrayList<Vehicle> vehicles = new ArrayList<>();
+    private Vehicle[] vehicles;
+    private int vehicleCount;
+
+    public VehicleManager() {
+        vehicles = new Vehicle[100];
+        vehicleCount = 0;
+    }
 
     public boolean registerVehicle(Vehicle vehicle) {
-
-        if (findVehicle(vehicle.getVehicleNumber()) != null) {
+        if (vehicle == null) {
+            System.out.println("Vehicle cannot be null.");
             return false;
         }
 
-        vehicles.add(vehicle);
+        if (vehicleCount == vehicles.length) {
+            System.out.println("Vehicle storage is full.");
+            return false;
+        }
+
+        if (findVehicleByNumber(vehicle.getVehicleNumber()) != null) {
+            System.out.println("Vehicle already registered.");
+            return false;
+        }
+
+        vehicles[vehicleCount] = vehicle;
+        vehicleCount++;
+
+        System.out.println("Vehicle registered successfully.");
         return true;
     }
 
-    public Vehicle findVehicle(String vehicleNumber) {
+    public Vehicle findVehicleByNumber(String vehicleNumber) {
+        if (vehicleNumber == null) {
+            return null;
+        }
 
-        for (Vehicle vehicle : vehicles) {
-
-            if (vehicle.getVehicleNumber()
-                    .equalsIgnoreCase(vehicleNumber)) {
-
-                return vehicle;
+        for (int i = 0; i < vehicleCount; i++) {
+            if (vehicles[i].getVehicleNumber()
+                    .equalsIgnoreCase(vehicleNumber.trim())) {
+                return vehicles[i];
             }
         }
 
@@ -34,19 +52,17 @@ public class VehicleManager {
     }
 
     public void viewAllVehicles() {
-
-        if (vehicles.isEmpty()) {
+        if (vehicleCount == 0) {
             System.out.println("No vehicles registered.");
             return;
         }
 
-        for (Vehicle vehicle : vehicles) {
-            System.out.println("--------------------");
-            vehicle.displayVehicle();
+        for (int i = 0; i < vehicleCount; i++) {
+            vehicles[i].displayVehicle();
         }
     }
 
-    public ArrayList<Vehicle> getAllVehicles() {
-        return vehicles;
+    public int getTotalVehicles() {
+        return vehicleCount;
     }
 }

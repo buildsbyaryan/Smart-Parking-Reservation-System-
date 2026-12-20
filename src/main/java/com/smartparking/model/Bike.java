@@ -1,4 +1,11 @@
+
 package com.smartparking.model;
 
-public class Bike {
+import com.smartparking.enums.VehicleType;
+
+public class Bike extends Vehicle {
+
+    public Bike(String vehicleNumber, String ownerName) {
+        super(vehicleNumber, ownerName, VehicleType.BIKE);
+    }
 }

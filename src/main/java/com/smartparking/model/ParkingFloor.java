@@ -1,4 +1,5 @@
-package com.smartparking;
+
+package com.smartparking.model;
 
 public class ParkingFloor {
 
@@ -6,11 +7,10 @@ public class ParkingFloor {
     private ParkingSlot[] slots;
 
     public ParkingFloor(int floorNumber, int totalSlots) {
-
         this.floorNumber = floorNumber;
         this.slots = new ParkingSlot[totalSlots];
 
-        for (int i = 0; i < slots.length; i++) {
+        for (int i = 0; i < totalSlots; i++) {
             slots[i] = new ParkingSlot(i + 1);
         }
     }
@@ -24,7 +24,6 @@ public class ParkingFloor {
     }
 
     public ParkingSlot getSlot(int slotId) {
-
         if (slotId < 1 || slotId > slots.length) {
             return null;
         }
@@ -32,22 +31,16 @@ public class ParkingFloor {
         return slots[slotId - 1];
     }
 
-    public void displayFloor() {
-
-        System.out.println("\n===== FLOOR " + floorNumber + " =====");
-
-        for (ParkingSlot slot : slots) {
-            slot.displaySlot();
-        }
+    public int getTotalSlots() {
+        return slots.length;
     }
 
     public int getAvailableSlots() {
-
         int count = 0;
 
         for (ParkingSlot slot : slots) {
-
-            if (slot.isAvailable()) {
+            if (slot.getStatus()
+                    == com.smartparking.enums.SlotStatus.AVAILABLE) {
                 count++;
             }
         }
@@ -55,7 +48,11 @@ public class ParkingFloor {
         return count;
     }
 
-    public int getTotalSlots() {
-        return slots.length;
+    public void displayFloor() {
+        System.out.println("\nFloor Number: " + floorNumber);
+
+        for (ParkingSlot slot : slots) {
+            slot.displaySlot();
+        }
     }
 }

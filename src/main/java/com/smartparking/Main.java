@@ -1,316 +1,481 @@
 
 package com.smartparking;
 
+import com.smartparking.enums.*;
+import com.smartparking.model.*;
+import com.smartparking.services.*;
+
+
 import java.util.Scanner;
+
 
 public class Main {
 
+    private static Scanner scanner = new Scanner(System.in);
+
+    private static ParkingLot parkingLot =
+            new ParkingLot("City Mall Parking", 2, 5);
+
+    private static VehicleManager vehicleManager =
+            new VehicleManager();
+
+    private static UserManager userManager =
+            new UserManager();
+
     public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        ParkingSlot[] slots = new ParkingSlot[5];
-
-        for (int i = 0; i < slots.length; i++) {
-            slots[i] = new ParkingSlot(i + 1);
-        }
-
-        VehicleManager vehicleManager = new VehicleManager();
 
         int choice;
 
         do {
-
-            System.out.println("\n===== SMART PARKING SYSTEM =====");
-            System.out.println("1. View All Parking Slots");
-            System.out.println("2. Register Vehicle");
-            System.out.println("3. View All Vehicles");
-            System.out.println("4. Search Vehicle");
-            System.out.println("5. Park Vehicle");
-            System.out.println("6. Remove Vehicle");
-            System.out.println("7. Parking Summary");
-            System.out.println("8. View Available Slots");
-            System.out.println("9. Change Slot Status");
-            System.out.println("10. Exit");
+            displayMenu();
 
             System.out.print("Enter your choice: ");
-
-            choice = sc.nextInt();
-            sc.nextLine();
+            choice = readInt();
 
             switch (choice) {
 
+                // ========== USER MANAGEMENT ==========
+
                 case 1:
-
-                    for (ParkingSlot slot : slots) {
-                        slot.displaySlot();
-                    }
-
+                    registerUser();
                     break;
 
                 case 2:
-
-                    System.out.print("Enter Vehicle Number: ");
-                    String number = sc.nextLine().trim().toUpperCase();
-
-                    System.out.print("Enter Owner Name: ");
-                    String owner = sc.nextLine().trim();
-
-                    System.out.println("1. Car");
-                    System.out.println("2. Bike");
-                    System.out.println("3. EV");
-
-                    System.out.print("Select Vehicle Type: ");
-                    int typeChoice = sc.nextInt();
-                    sc.nextLine();
-
-                    VehicleType type = null;
-
-                    switch (typeChoice) {
-
-                        case 1:
-                            type = VehicleType.CAR;
-                            break;
-
-                        case 2:
-                            type = VehicleType.BIKE;
-                            break;
-
-                        case 3:
-                            type = VehicleType.EV;
-                            break;
-
-                        default:
-                            System.out.println("Invalid vehicle type!");
-                    }
-
-                    if (type == null) {
-                        break;
-                    }
-
-                    Vehicle vehicle = new Vehicle(
-                            number,
-                            owner,
-                            type
-                    );
-
-                    if (vehicleManager.registerVehicle(vehicle)) {
-                        System.out.println("Vehicle registered successfully!");
-                    } else {
-                        System.out.println("Vehicle already registered!");
-                    }
-
+                    userManager.viewAllUsers();
                     break;
 
                 case 3:
-
-                    vehicleManager.viewAllVehicles();
-
+                    searchUserById();
                     break;
 
                 case 4:
-
-                    System.out.print("Enter Vehicle Number: ");
-                    String searchNumber = sc.nextLine().trim();
-
-                    Vehicle foundVehicle =
-                            vehicleManager.findVehicle(searchNumber);
-
-                    if (foundVehicle != null) {
-                        foundVehicle.displayVehicle();
-                    } else {
-                        System.out.println("Vehicle not found!");
-                    }
-
+                    searchUserByEmail();
                     break;
 
                 case 5:
-
-                    System.out.print("Enter Slot ID: ");
-                    int parkId = sc.nextInt();
-                    sc.nextLine();
-
-                    if (parkId < 1 || parkId > slots.length) {
-                        System.out.println("Invalid Slot ID!");
-                        break;
-                    }
-
-                    System.out.print("Enter Vehicle Number: ");
-                    String parkNumber = sc.nextLine().trim();
-
-                    Vehicle parkVehicle =
-                            vehicleManager.findVehicle(parkNumber);
-
-                    if (parkVehicle == null) {
-                        System.out.println("Vehicle not registered!");
-                        break;
-                    }
-
-                    if (slots[parkId - 1].parkVehicle(parkVehicle)) {
-                        System.out.println("Vehicle parked successfully!");
-                    } else {
-                        System.out.println("Slot is not available!");
-                    }
-
+                    updateUserProfile();
                     break;
 
                 case 6:
-
-                    System.out.print("Enter Slot ID: ");
-                    int removeId = sc.nextInt();
-                    sc.nextLine();
-
-                    if (removeId < 1 || removeId > slots.length) {
-                        System.out.println("Invalid Slot ID!");
-                        break;
-                    }
-
-                    if (slots[removeId - 1].removeVehicle()) {
-                        System.out.println("Vehicle removed successfully!");
-                    } else {
-                        System.out.println("Slot is not occupied!");
-                    }
-
+                    deleteUser();
                     break;
 
                 case 7:
-
-                    int available = 0;
-                    int occupied = 0;
-                    int reserved = 0;
-                    int maintenance = 0;
-
-                    for (ParkingSlot slot : slots) {
-
-                        switch (slot.getStatus()) {
-
-                            case AVAILABLE:
-                                available++;
-                                break;
-
-                            case OCCUPIED:
-                                occupied++;
-                                break;
-
-                            case RESERVED:
-                                reserved++;
-                                break;
-
-                            case MAINTENANCE:
-                                maintenance++;
-                                break;
-                        }
-                    }
-
-                    System.out.println("\n===== PARKING SUMMARY =====");
-                    System.out.println("Total Slots: " + slots.length);
-                    System.out.println("Available: " + available);
-                    System.out.println("Occupied: " + occupied);
-                    System.out.println("Reserved: " + reserved);
-                    System.out.println("Maintenance: " + maintenance);
-
+                    System.out.println("Total Registered Users: "
+                            + userManager.getTotalUsers());
                     break;
 
+
+                // ========== PARKING MANAGEMENT ==========
+
                 case 8:
-
-                    System.out.println("\n===== AVAILABLE SLOTS =====");
-
-                    boolean found = false;
-
-                    for (ParkingSlot slot : slots) {
-
-                        if (slot.isAvailable()) {
-                            slot.displaySlot();
-                            found = true;
-                        }
-                    }
-
-                    if (!found) {
-                        System.out.println("No available slots!");
-                    }
-
+                    parkingLot.displayParkingLot();
                     break;
 
                 case 9:
-
-                    System.out.print("Enter Slot ID: ");
-                    int statusId = sc.nextInt();
-                    sc.nextLine();
-
-                    if (statusId < 1 || statusId > slots.length) {
-                        System.out.println("Invalid Slot ID!");
-                        break;
-                    }
-
-                    ParkingSlot selectedSlot = slots[statusId - 1];
-
-                    System.out.println("Current Status: " + selectedSlot.getStatus());
-
-                    System.out.println("1. Reserve Slot");
-                    System.out.println("2. Mark for Maintenance");
-                    System.out.println("3. Make Available");
-
-                    System.out.print("Choose Status: ");
-                    int statusChoice = sc.nextInt();
-                    sc.nextLine();
-
-                    switch (statusChoice) {
-
-                        case 1:
-
-                            if (selectedSlot.isAvailable()) {
-                                selectedSlot.setStatus(SlotStatus.RESERVED);
-                                System.out.println("Slot Reserved!");
-                            } else {
-                                System.out.println("Slot cannot be reserved!");
-                            }
-
-                            break;
-
-                        case 2:
-
-                            if (!selectedSlot.isOccupied()) {
-                                selectedSlot.setStatus(SlotStatus.MAINTENANCE);
-                                System.out.println("Slot marked for Maintenance!");
-                            } else {
-                                System.out.println("Remove vehicle before Maintenance!");
-                            }
-
-                            break;
-
-                        case 3:
-
-                            if (selectedSlot.getStatus() == SlotStatus.RESERVED
-                                    || selectedSlot.getStatus() == SlotStatus.MAINTENANCE) {
-
-                                selectedSlot.setStatus(SlotStatus.AVAILABLE);
-                                System.out.println("Slot is now Available!");
-
-                            } else {
-                                System.out.println("Slot cannot be changed to Available!");
-                            }
-
-                            break;
-
-                        default:
-                            System.out.println("Invalid Status Choice!");
-                    }
-
+                    parkingLot.displaySummary();
                     break;
 
                 case 10:
+                    displayAvailableSlots();
+                    break;
 
-                    System.out.println("Thank you for using Smart Parking System!");
+                case 11:
+                    displayFloors();
+                    break;
 
+                case 12:
+                    displayFloorDetails();
+                    break;
+
+                case 13:
+                    changeSlotStatus();
+                    break;
+
+
+                // ========== VEHICLE MANAGEMENT ==========
+
+                case 14:
+                    registerVehicle();
+                    break;
+
+                case 15:
+                    vehicleManager.viewAllVehicles();
+                    break;
+
+                case 16:
+                    searchVehicle();
+                    break;
+
+                case 17:
+                    parkVehicle();
+                    break;
+
+                case 18:
+                    removeVehicle();
+                    break;
+
+
+                case 0:
+                    System.out.println("Exiting Smart Parking System...");
                     break;
 
                 default:
-
-                    System.out.println("Invalid choice!");
+                    System.out.println("Invalid choice. Try again.");
             }
 
-        } while (choice != 10);
+        } while (choice != 0);
 
-        sc.close();
+        scanner.close();
+    }
+
+    private static void displayMenu() {
+
+        System.out.println("\n==================================");
+        System.out.println(" SMART PARKING & RESERVATION SYSTEM");
+        System.out.println("==================================");
+
+        // ========== USER MANAGEMENT ==========
+
+        System.out.println("\n--- USER MANAGEMENT ---");
+        System.out.println("1. Register User");
+        System.out.println("2. View All Users");
+        System.out.println("3. Search User By ID");
+        System.out.println("4. Search User By Email");
+        System.out.println("5. Update User Profile");
+        System.out.println("6. Delete User");
+        System.out.println("7. Total Registered Users");
+
+
+        // ========== PARKING MANAGEMENT ==========
+
+        System.out.println("\n--- PARKING MANAGEMENT ---");
+        System.out.println("8. View Parking Lot");
+        System.out.println("9. Parking Summary");
+        System.out.println("10. View Available Slots");
+        System.out.println("11. View Floors");
+        System.out.println("12. View Floor Details");
+        System.out.println("13. Change Slot Status");
+
+
+        // ========== VEHICLE MANAGEMENT ==========
+
+        System.out.println("\n--- VEHICLE MANAGEMENT ---");
+        System.out.println("14. Register Vehicle");
+        System.out.println("15. View All Vehicles");
+        System.out.println("16. Search Vehicle");
+        System.out.println("17. Park Vehicle");
+        System.out.println("18. Remove Vehicle");
+
+
+        System.out.println("\n0. Exit");
+        System.out.println("==================================");
+    }
+
+    private static int readInt() {
+        try {
+            return Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private static void registerVehicle() {
+
+        System.out.print("Enter Vehicle Number: ");
+        String vehicleNumber = scanner.nextLine().trim();
+
+        System.out.print("Enter Owner Name: ");
+        String ownerName = scanner.nextLine().trim();
+
+        System.out.println("Select Vehicle Type:");
+        System.out.println("1. Car");
+        System.out.println("2. Bike");
+        System.out.println("3. EV");
+
+        int typeChoice = readInt();
+
+        Vehicle vehicle;
+
+        switch (typeChoice) {
+
+            case 1:
+                vehicle = new Car(vehicleNumber, ownerName);
+                break;
+
+            case 2:
+                vehicle = new Bike(vehicleNumber, ownerName);
+                break;
+
+            case 3:
+                vehicle = new EV(vehicleNumber, ownerName);
+                break;
+
+            default:
+                System.out.println("Invalid vehicle type.");
+                return;
+        }
+
+        vehicleManager.registerVehicle(vehicle);
+    }
+
+    private static void searchVehicle() {
+
+        System.out.print("Enter Vehicle Number: ");
+        String number = scanner.nextLine().trim();
+
+        Vehicle vehicle = vehicleManager.findVehicleByNumber(number);
+
+        if (vehicle == null) {
+            System.out.println("Vehicle not found.");
+        } else {
+            vehicle.displayVehicle();
+        }
+    }
+
+    private static void parkVehicle() {
+
+        System.out.print("Enter Vehicle Number: ");
+        String number = scanner.nextLine().trim();
+
+        Vehicle vehicle = vehicleManager.findVehicleByNumber(number);
+
+        if (vehicle == null) {
+            System.out.println("Please register vehicle first.");
+            return;
+        }
+
+        System.out.print("Enter Floor Number: ");
+        int floorNumber = readInt();
+
+        System.out.print("Enter Slot ID: ");
+        int slotId = readInt();
+
+        ParkingFloor floor = parkingLot.getFloor(floorNumber);
+
+        if (floor == null) {
+            System.out.println("Invalid floor number.");
+            return;
+        }
+
+        ParkingSlot slot = floor.getSlot(slotId);
+
+        if (slot == null) {
+            System.out.println("Invalid slot number.");
+            return;
+        }
+
+        slot.parkVehicle(vehicle);
+    }
+
+    private static void removeVehicle() {
+
+        System.out.print("Enter Floor Number: ");
+        int floorNumber = readInt();
+
+        System.out.print("Enter Slot ID: ");
+        int slotId = readInt();
+
+        ParkingFloor floor = parkingLot.getFloor(floorNumber);
+
+        if (floor == null) {
+            System.out.println("Invalid floor number.");
+            return;
+        }
+
+        ParkingSlot slot = floor.getSlot(slotId);
+
+        if (slot == null) {
+            System.out.println("Invalid slot number.");
+            return;
+        }
+
+        slot.removeVehicle();
+    }
+
+    private static void displayAvailableSlots() {
+
+        System.out.println("\nAvailable Slots:");
+
+        for (ParkingFloor floor : parkingLot.getFloors()) {
+
+            for (ParkingSlot slot : floor.getSlots()) {
+
+                if (slot.getStatus() == SlotStatus.AVAILABLE) {
+
+                    System.out.println("Floor "
+                            + floor.getFloorNumber()
+                            + " | Slot "
+                            + slot.getSlotId());
+                }
+            }
+        }
+
+        System.out.println("Total Available Slots: "
+                + parkingLot.getAvailableSlots());
+    }
+
+    private static void changeSlotStatus() {
+
+        System.out.print("Enter Floor Number: ");
+        int floorNumber = readInt();
+
+        System.out.print("Enter Slot ID: ");
+        int slotId = readInt();
+
+        ParkingFloor floor = parkingLot.getFloor(floorNumber);
+
+        if (floor == null) {
+            System.out.println("Invalid floor number.");
+            return;
+        }
+
+        ParkingSlot slot = floor.getSlot(slotId);
+
+        if (slot == null) {
+            System.out.println("Invalid slot number.");
+            return;
+        }
+
+        System.out.println("Select Status:");
+        System.out.println("1. AVAILABLE");
+        System.out.println("2. RESERVED");
+        System.out.println("3. OUT_OF_SERVICE");
+
+        int statusChoice = readInt();
+
+        switch (statusChoice) {
+
+            case 1:
+                slot.setStatus(SlotStatus.AVAILABLE);
+                break;
+
+            case 2:
+                slot.setStatus(SlotStatus.RESERVED);
+                break;
+
+            case 3:
+                slot.setStatus(SlotStatus.OUT_OF_SERVICE);
+                break;
+
+            default:
+                System.out.println("Invalid status.");
+                return;
+        }
+
+        System.out.println("Slot status updated.");
+    }
+
+    private static void displayFloors() {
+
+        for (ParkingFloor floor : parkingLot.getFloors()) {
+
+            System.out.println("\nFloor Number: "
+                    + floor.getFloorNumber());
+
+            System.out.println("Total Slots: "
+                    + floor.getTotalSlots());
+
+            System.out.println("Available Slots: "
+                    + floor.getAvailableSlots());
+        }
+    }
+
+    private static void displayFloorDetails() {
+
+        System.out.print("Enter Floor Number: ");
+        int floorNumber = readInt();
+
+        ParkingFloor floor = parkingLot.getFloor(floorNumber);
+
+        if (floor == null) {
+            System.out.println("Invalid floor number.");
+            return;
+        }
+
+        floor.displayFloor();
+    }
+
+    // ========== DAY 5 USER MANAGEMENT ==========
+
+    private static void registerUser() {
+
+        System.out.print("Enter Name: ");
+        String name = scanner.nextLine().trim();
+
+        System.out.print("Enter Email: ");
+        String email = scanner.nextLine().trim();
+
+        System.out.print("Enter Phone Number: ");
+        String phone = scanner.nextLine().trim();
+
+        User user = userManager.registerUser(name, email, phone);
+
+        if (user != null) {
+            System.out.println("Your User ID is: " + user.getUserId());
+        }
+    }
+
+    private static void searchUserById() {
+
+        System.out.print("Enter User ID: ");
+        int userId = readInt();
+
+        User user = userManager.findUserById(userId);
+
+        if (user == null) {
+            System.out.println("User not found.");
+        } else {
+            user.displayUser();
+        }
+    }
+
+    private static void searchUserByEmail() {
+
+        System.out.print("Enter Email: ");
+        String email = scanner.nextLine().trim();
+
+        User user = userManager.findUserByEmail(email);
+
+        if (user == null) {
+            System.out.println("User not found.");
+        } else {
+            user.displayUser();
+        }
+    }
+
+    private static void updateUserProfile() {
+
+        System.out.print("Enter User ID: ");
+        int userId = readInt();
+
+        User user = userManager.findUserById(userId);
+
+        if (user == null) {
+            System.out.println("User not found.");
+            return;
+        }
+
+        System.out.println("Current User Details:");
+        user.displayUser();
+
+        System.out.print("Enter New Name: ");
+        String name = scanner.nextLine().trim();
+
+        System.out.print("Enter New Email: ");
+        String email = scanner.nextLine().trim();
+
+        System.out.print("Enter New Phone: ");
+        String phone = scanner.nextLine().trim();
+
+        userManager.updateUser(userId, name, email, phone);
+    }
+
+    private static void deleteUser() {
+
+        System.out.print("Enter User ID to Delete: ");
+        int userId = readInt();
+
+        userManager.deleteUser(userId);
     }
 }

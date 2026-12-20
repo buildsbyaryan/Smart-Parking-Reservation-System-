@@ -1,19 +1,18 @@
 
-package com.smartparking;
+package com.smartparking.model;
 
-import com.smartparking.model.Vehicle;
-import com.smartparking.service.SlotStatus;
+import com.smartparking.enums.SlotStatus;
 
 public class ParkingSlot {
 
     private int slotId;
-    private Vehicle vehicle;
     private SlotStatus status;
+    private Vehicle parkedVehicle;
 
     public ParkingSlot(int slotId) {
         this.slotId = slotId;
-        this.vehicle = null;
         this.status = SlotStatus.AVAILABLE;
+        this.parkedVehicle = null;
     }
 
     public int getSlotId() {
@@ -24,51 +23,46 @@ public class ParkingSlot {
         return status;
     }
 
-    public Vehicle getVehicle() {
-        return vehicle;
-    }
-
-    public boolean isOccupied() {
-        return status == SlotStatus.OCCUPIED;
-    }
-
-    public boolean isAvailable() {
-        return status == SlotStatus.AVAILABLE;
+    public Vehicle getParkedVehicle() {
+        return parkedVehicle;
     }
 
     public boolean parkVehicle(Vehicle vehicle) {
-
-        if (!isAvailable()) {
+        if (status != SlotStatus.AVAILABLE) {
+            System.out.println("Slot is not available.");
             return false;
         }
 
-        this.vehicle = vehicle;
-        this.status = SlotStatus.OCCUPIED;
+        if (vehicle == null) {
+            System.out.println("Vehicle cannot be null.");
+            return false;
+        }
 
+        parkedVehicle = vehicle;
+        status = SlotStatus.OCCUPIED;
+
+        System.out.println("Vehicle parked successfully.");
         return true;
     }
 
-    public boolean removeVehicle() {
-
-        if (!isOccupied()) {
-            return false;
+    public Vehicle removeVehicle() {
+        if (status != SlotStatus.OCCUPIED || parkedVehicle == null) {
+            System.out.println("No vehicle is parked in this slot.");
+            return null;
         }
 
-        this.vehicle = null;
-        this.status = SlotStatus.AVAILABLE;
+        Vehicle removedVehicle = parkedVehicle;
+        parkedVehicle = null;
+        status = SlotStatus.AVAILABLE;
 
-        return true;
+        System.out.println("Vehicle removed successfully.");
+        return removedVehicle;
     }
 
     public void setStatus(SlotStatus status) {
-
-        if (status == SlotStatus.OCCUPIED && vehicle == null) {
-            System.out.println("Cannot mark empty slot as OCCUPIED!");
-            return;
-        }
-
-        if (status == SlotStatus.AVAILABLE && vehicle != null) {
-            System.out.println("Remove vehicle before making slot AVAILABLE!");
+        if (status == SlotStatus.AVAILABLE
+                && parkedVehicle != null) {
+            System.out.println("Remove vehicle before making slot available.");
             return;
         }
 
@@ -76,15 +70,17 @@ public class ParkingSlot {
     }
 
     public void displaySlot() {
-
         System.out.println("-------------------------");
         System.out.println("Slot ID: " + slotId);
         System.out.println("Status: " + status);
 
-        if (vehicle != null) {
-            System.out.println("Vehicle Number: " + vehicle.getVehicleNumber());
-            System.out.println("Owner: " + vehicle.getOwnerName());
-            System.out.println("Vehicle Type: " + vehicle.getVehicleType());
+        if (parkedVehicle != null) {
+            System.out.println("Vehicle: "
+                    + parkedVehicle.getVehicleNumber());
+        } else {
+            System.out.println("Vehicle: None");
         }
+
+        System.out.println("-------------------------");
     }
 }

@@ -1,4 +1,4 @@
-package com.smartparking.service;
+package com.smartparking.enums;
 
 public enum VehicleType {
     CAR,

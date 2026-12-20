@@ -5,14 +5,10 @@ public class Vehicle {
 
     private String vehicleNumber;
     private String ownerName;
-    private String vehicleType;
+    private VehicleType vehicleType;
 
-    public Vehicle(
-            String vehicleNumber,
-            String ownerName,
-            String vehicleType) {
-
-        this.vehicleNumber = vehicleNumber;
+    public Vehicle(String vehicleNumber, String ownerName, VehicleType vehicleType) {
+        this.vehicleNumber = vehicleNumber.toUpperCase();
         this.ownerName = ownerName;
         this.vehicleType = vehicleType;
     }
@@ -25,12 +21,11 @@ public class Vehicle {
         return ownerName;
     }
 
-    public String getVehicleType() {
+    public VehicleType getVehicleType() {
         return vehicleType;
     }
 
     public void displayVehicle() {
-
         System.out.println("Vehicle Number: " + vehicleNumber);
         System.out.println("Owner Name: " + ownerName);
         System.out.println("Vehicle Type: " + vehicleType);

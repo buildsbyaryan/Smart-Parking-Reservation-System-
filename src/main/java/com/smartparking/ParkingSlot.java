@@ -4,13 +4,11 @@ package com.smartparking;
 public class ParkingSlot {
 
     private int slotId;
-    private boolean occupied;
-    private String vehicleNumber;
+    private Vehicle vechicle;
 
     public ParkingSlot(int slotId) {
         this.slotId = slotId;
-        this.occupied = false;
-        this.vehicleNumber = null;
+        this.vechicle = null;
     }
 
     public int getSlotId() {
@@ -18,31 +16,39 @@ public class ParkingSlot {
     }
 
     public boolean isOccupied() {
-        return occupied;
+        return vechicle != null;
     }
 
-    public String getVehicleNumber() {
-        return vehicleNumber;
+    public Vehicle getVechicle() {
+        return vechicle;
     }
 
-    public void parkVehicle(String vehicleNumber) {
-        this.occupied = true;
-        this.vehicleNumber = vehicleNumber;
+    public boolean parkVehicle(Vehicle vechicle) {
+        if (isOccupied()) {
+            return false;
+        }
+        this.vechicle = vechicle;
+        return true;
     }
 
     public void removeVehicle() {
-        this.occupied = false;
-        this.vehicleNumber = null;
+        this.vechicle = null;
     }
 
     public void displaySlot() {
 
-        System.out.println(
-                "Slot " + slotId +
-                        " | Status: " +
-                        (occupied ? "Occupied" : "Available") +
-                        " | Vehicle: " +
-                        (vehicleNumber == null ? "-" : vehicleNumber)
-        );
+        if (isOccupied()) {
+            System.out.println(
+                    "Slot " + slotId +
+                            "| Occupied |" +
+                            vechicle.getVehicleNumber() +
+                            " | " + vechicle.getVehicleType()
+            );
+        } else {
+            System.out.println(
+                    "Slot " + slotId +
+                            " | Available"
+            );
+        }
     }
 }

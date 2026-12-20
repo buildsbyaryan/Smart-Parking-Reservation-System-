@@ -1,5 +1,5 @@
 
-package com.smartparking;
+package com.smartparking.service;
 
 public enum SlotStatus {
     AVAILABLE,

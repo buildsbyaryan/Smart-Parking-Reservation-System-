@@ -1,6 +1,9 @@
 
 package com.smartparking;
 
+import com.smartparking.model.Vehicle;
+import com.smartparking.service.SlotStatus;
+
 public class ParkingSlot {
 
     private int slotId;

@@ -1,6 +1,8 @@
 
 package com.smartparking;
 
+import com.smartparking.service.VehicleType;
+
 public class Vehicle {
 
     private String vehicleNumber;

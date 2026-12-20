@@ -1,6 +1,8 @@
 
 package com.smartparking;
 
+import com.smartparking.model.Vehicle;
+
 import java.util.ArrayList;
 
 public class VehicleManager {

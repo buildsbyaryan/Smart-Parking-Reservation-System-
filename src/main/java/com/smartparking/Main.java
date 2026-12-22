@@ -153,6 +153,14 @@ public class Main {
                     searchBooking(bookingManager);
                     break;
 
+                case 24:
+                    cancelBooking(bookingManager);
+                    break;
+
+                case 25:
+                    viewBookingStatus(bookingManager);
+                    break;
+
 
                 // ========== EXIT ==========
 
@@ -237,14 +245,12 @@ public class Main {
 
         // BOOKING MANAGEMENT DAY 8
 
-        System.out.println(
-                "\n========== BOOKING MANAGEMENT =========="
-        );
-
+        System.out.println("========== BOOKING MANAGEMENT ==========");
         System.out.println("21. Create Parking Booking");
         System.out.println("22. View All Bookings");
         System.out.println("23. Search Booking By ID");
-
+        System.out.println("24. Cancel Booking");
+        System.out.println("25. View Booking Status");
 
         // EXIT
 
@@ -840,5 +846,24 @@ public class Main {
 
             booking.displayBooking();
         }
+    }
+
+    private static void cancelBooking(BookingManager bookingManager) {
+
+        System.out.print("Enter Booking ID to Cancel: ");
+
+        int bookingId = readInt();
+
+        bookingManager.cancelBooking(bookingId);
+    }
+
+
+    private static void viewBookingStatus(BookingManager bookingManager) {
+
+        System.out.print("Enter Booking ID: ");
+
+        int bookingId = readInt();
+
+        bookingManager.viewBookingStatus(bookingId);
     }
 }

@@ -5,21 +5,16 @@ import com.smartparking.enums.BookingStatus;
 public class Booking {
 
     private int bookingId;
-
     private Vehicle vehicle;
-
     private ParkingSlot parkingSlot;
-
     private int floorNumber;
-
     private BookingStatus bookingStatus;
 
     // Constructor
-    public Booking(
-            int bookingId,
-            Vehicle vehicle,
-            ParkingSlot parkingSlot,
-            int floorNumber) {
+    public Booking(int bookingId,
+                   Vehicle vehicle,
+                   ParkingSlot parkingSlot,
+                   int floorNumber) {
 
         this.bookingId = bookingId;
         this.vehicle = vehicle;
@@ -29,7 +24,6 @@ public class Booking {
     }
 
     // Getters
-
     public int getBookingId() {
         return bookingId;
     }
@@ -50,32 +44,35 @@ public class Booking {
         return bookingStatus;
     }
 
-    // Status Update
-
+    // Update booking status
     public void setBookingStatus(BookingStatus bookingStatus) {
         this.bookingStatus = bookingStatus;
     }
 
-    // Booking Details
-
+    // Display booking details
     public void displayBooking() {
 
         System.out.println("\n========== BOOKING DETAILS ==========");
 
         System.out.println("Booking ID: " + bookingId);
 
-        System.out.println("Vehicle Number: "
-                + vehicle.getVehicleNumber());
+        System.out.println(
+                "Vehicle Number: "
+                        + vehicle.getVehicleNumber()
+        );
 
-        System.out.println("Floor Number: "
-                + floorNumber);
+        System.out.println("Floor Number: " + floorNumber);
 
-        System.out.println("Slot ID: "
-                + parkingSlot.getSlotId());
+        System.out.println(
+                "Slot ID: "
+                        + parkingSlot.getSlotId()
+        );
 
-        System.out.println("Booking Status: "
-                + bookingStatus);
+        System.out.println(
+                "Booking Status: "
+                        + bookingStatus
+        );
 
-        System.out.println("====================================");
+        System.out.println("=====================================");
     }
 }
